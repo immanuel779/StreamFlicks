@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>StreamFlicks</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+
+        .card-header {
+            font-weight: bold;
+        }
+
+        .card-body img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        button {
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a href="" class="navbar-brand text-danger fw-bold">StreamFlicks</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Togglenavigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="dashboard.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="profile.html" class="nav-link active">Profile</a></li>
+                    <li class="nav-item"><a href="login.html" class="nav-link">Log Out</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <img src="avatar.jpg" alt="User-avatar">
+                        <h5 class="card-title">Oluwadamilare Opeyemi</h5>
+                        <p class="text-muted">Opeyemioluwadamilare415@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="card mb-4">
+                    <div class="card-header bg-dark text-white">Account Details </div>
+                    <div class="card-body">
+                        <form id="accountForm">
+                            <div class="mb-3">
+                                <label for="Username" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="username" value="Opeyemi" required>
+
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email"
+                                    value="Opeyemioluwadamilare415@gmail.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="card mb-4">
+                    <div class="card-header bg-dark text-white">
+                        Subscription Info
+                    </div>
+                    <div class="card-body">
+                        <p>Current Plan: <strong>Premium</strong></p>
+                        <p>Next Billing Date: <strong>November 15 2027</strong></p>
+                        <button class="btn btn-danger">Cancel Subscription</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header bg-dark text-white">Watchlist</div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">CONNECT
+                                <button class="btn btn-danger">Remove</button>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">In The Fire
+                                <button class="btn btn-danger">Remove</button>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">The Crush
+                                <button class="btn btn-danger">Remove</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        document.getElementById("accountForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Account details updated successfully!");
+        });
+
+        document.querySelectorAll(".btn-danger").forEach((button) => {
+
+            button.addEventListener("click", function () {
+                this.closest("li").remove();
+                alert("item removed from watchlist.");
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>

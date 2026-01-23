@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>StreamFlicks</title>
+
+
+    <!-- HTML -->
+
+
+    <!-- Custom Styles -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<style>
+    .hero-section {
+        background-image: url(annihilation.jpeg);
+        background-size: cover;
+        background-position: center;
+        padding: 100px 0;
+        animation: bgZoom 10s ease-in-out infinite alternate;
+    }
+
+
+    @keyframes bgZoom {
+        0% {
+            transform: scale(1);
+        }
+
+        100% {
+            transform: scale(1.05);
+        }
+    }
+
+    .hero h1 {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .card {
+        border-radius: 10px;
+    }
+
+    footer {
+        font-size: 14px;
+    }
+</style>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+        <a class="navbar-brand text-danger fw-bold" href="#">StreamFlicks</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto text-center">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="drama.html">Drama</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="movie.html">Movies</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero-section text-white text-center">
+        <div class="container">
+            <h1 class="display-4">Discover Captivating Dramas</h1>
+            <p class="lead">Explore the best dramas from around the world. Historical, romantic, crime and more</p>
+            <button class="btn btn-primary btn-lg">Watch Now</button>
+        </div>
+    </section>
+
+    <section class="categories-section py-5">
+        <div class="container">
+            <h2 class="mb-4">Drama categories</h2>
+
+            <div class="mb-4">
+                <button class="btn btn-secondary filter-btn" data-category="all">All</button>
+                <button class="btn btn-secondary filter-btn" data-category="historical">Historical Drama</button>
+                <button class="btn btn-secondary filter-btn" data-category="crime">Crime Data</button>
+                <button class="btn btn-secondary filter-btn" data-category="romantic">Romantic Drama</button>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <img src="crown.jpeg" alt="historical drama">
+                        <div class="card-body">
+                            <h5 class="card-title">Historical Drama</h5>
+                            <p class="card-text">Exprience the stories that shapes history.</p>
+                            <button class="btn btn-outline-success">Add to Watchlist</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                     <div class="card shadow">
+                        <img src="gollie.jpeg" alt="crime drama">
+                        <div class="card-body">
+                            <h5 class="card-title">Crime Drama</h5>
+                            <p class="card-text">Dive into thrilling mysteries and investigations.</p>
+                            <button class="btn btn-outline-success">Add to Watchlist</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                     <div class="card shadow">
+                        <img src="Movie Poster.jpeg" alt="romantic drama">
+                        <div class="card-body">
+                            <h5 class="card-title">Movie Drama</h5>
+                            <p class="card-text">Feel the love and passion in timeless stories.</p>
+                            <button class="btn btn-outline-success">Add to Watchlist</button>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+
+       <footer class="bg-dark text-white text-center py-3">
+        <p>StreamFlicks TV (c) 2026 | All Right Reserved</p>
+
+       </footer>
+       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+       <script>
+        const watchlist = [];
+        const watchlistButtons = document.querySelectorAll(".btn-outline-success");
+        const dramaCards = document.querySelectorAll(".card");
+        const filterButton = document.querySelectorAll(".filter-btn");
+
+        watchlistButtons.forEach((button, index) => {
+            button.addEventListener("click", () => {
+                const dramaTitle = dramaCards[index].querySelector(".card-title").textContent;
+
+                if(!watchlist.includes(dramaTitle)) {
+                    watchlist.push(dramaTitle);
+                    alert('"${dramaTitle}" has been added to your Watchlist!');
+                } else {
+                     alert('"${dramaTitle}" is already in your Watchlist.');
+                }
+
+                console.log("Watchlist:", watchlist);
+            });
+        });
+
+        filterButton.forEach((card) => {
+            const cardCategory = card.dataset.category;
+
+            if (filterCategory === "all" || filterCategory === cardCategory) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+       </script>

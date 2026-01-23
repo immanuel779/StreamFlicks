@@ -1,0 +1,121 @@
+.navbar {
+  background-color: #000;
+  /* Full dark background */
+}
+
+.navbar .nav-link {
+  color: #fff;
+  margin: 0 10px;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: darkred;
+  /* Netflix red */
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  color: darkred;
+}
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.hero-section {
+  background: url('bg.jpeg') no-repeat center center/cover;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  animation: bgZoom 10s ease-in-out infinite alternate;
+}
+
+@keyframes bgZoom {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.hero-section .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.3));
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.scrolling-tabs button {
+  white-space: nowrap;
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.filter-controls button.active {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+}
+
+footer a:hover {
+  color: #0d6efd;
+}
+
+button a {
+  text-decoration: none;
+  color: white;
+}
+
+.newsletter-section {
+  background: #f9f9f9;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.newsletter-section .selection-title {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.newsletter-section .section-subtitle {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  border-radius: 8px;
+
+}
